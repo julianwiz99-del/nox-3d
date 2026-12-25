@@ -13,10 +13,10 @@ def night(S):
 def hook():
     S=reset(); bedroom(S); bed(1.35,1.05); box((.42,1.75,.28),(.42,.40,.5),mat('ns','#A86C3E',.5,coat=.2),r=.03); lamp(.42,1.72,.53,14); plant(-1.45,1.55,.95)
     n=S['n']=Doll(font=FONT,tag='nox'); n.stand('#4C5670'); S['ph']=phone(n.hand[-1],(.0,-.055,.06),(R(-18),0,0)); night(S); l=S['pl']=area((-.26,-.62,1.0),(-.05,-.1,1.5),5,.25,'#FF8A1F'); S['cam']=camera(44); return S
-def p_hook(S,t,D=2.9):
+def p_hook(S,t,D=3.65):
     k=ease(t/D); aim(S['cam'],(.0,-3.95+.45*k,1.62),(0,0,1.52),(0,-.25,1.5)); n=S['n']; br=math.sin(t*2.6); sh=1
-    n.reach(1,(.045,-.335,1.40),bend=(.20,.02,-.12),rot=(R(-8),R(-4),0)); n.reach(-1,(-.20,-.36,1.04+.004*br),bend=(.13,.05,-.12),rot=(R(12),0,R(14)))
-    n.head(yaw=5*math.sin(t*1.5),pitch=5,roll=-5+2*br); a=seg(t,1.55,1.85); n.eyes_mix('line','happy',a,shift=(0,4),blink=max(0,1-abs(t-.9)/.07)); n.body.location=(0,0,.004*br); n.stand()
+    sh=seg(t,2.35,2.72); n.reach(1,(lerp(.22,.045,sh),lerp(-.26,-.335,sh),lerp(.98,1.40,sh)),bend=(.20,.02,-.12),rot=(R(-8),R(-4),0)); n.reach(-1,(-.20,-.36,1.04+.004*br),bend=(.13,.05,-.12),rot=(R(12),0,R(14)))
+    n.head(yaw=5*math.sin(t*1.5),pitch=5,roll=-5+2*br); a=seg(t,2.70,2.95); n.eyes_mix('line','happy',a,shift=(0,4),blink=max(0,1-abs(t-.9)/.07,1-abs(t-2.0)/.07)); n.body.rotation_euler=(0,R(1.2*br),0); n.body.location=(0,0,.004*br); n.stand()
 # ---- 2. martes: cocina 6 AM
 def tuesday():
     S=reset(); box((0,2.0,2.3),(6,.1,4.8),mat('kw','#BFD9D2',.9),r=0); box((0,0,-.05),(8,8,.1),mat('kf','#B98C62',.6),r=0); window(-.35,1.93,1.86,1.7,1.35,'#FFC58A',1.1,city='#C98A8F')
@@ -27,13 +27,16 @@ def tuesday():
     S['st']=[tube([(0,0,0)]*4,.010,mat('steam','#FFFFFF',.9,alpha=.28)) for _ in range(3)]
     box((.62,-.72,.775),(.26,.19,.022),mat('nb','#2F6E66',.6),r=.008,rot=(0,0,.3))
     world('#DCE9F2',.42); area((-.4,1.6,2.4),(0,0,1.1),75,1.0,'#FFC68A'); area((-2.3,-1.8,2.6),(0,0,1.1),75,1.4,'#FFF1DE'); area((2.3,-1.5,2.0),(0,0,1.1),30,1.4,'#A9C4FF'); area((.05,-.38,.98),(-.12,.0,1.45),3.2,.32,'#FFE1B8'); area((1.3,1.0,2.6),(0,0,1.4),60,.6,'#FFA860'); S['cam']=camera(46); return S
-def p_tuesday(S,t,D=2.6):
+def p_tuesday(S,t,D=1.85):
     k=ease(t/D); aim(S['cam'],(.34-.12*k,-3.15+.25*k,1.60),(-.03,-.1,1.36),(-.1,-.2,1.5)); n=S['n']; q=lambda f,p:max(0,math.sin(t*f+p))
     n.reach(1,(.20,-.43,.815+.022*q(17,0)),bend=(.15,.10,-.12),rot=(R(75),0,R(-10))); n.reach(-1,(-.06,-.43,.815+.022*q(17,2.4)),bend=(.15,.10,-.12),rot=(R(75),0,R(10)))
-    n.head(yaw=6+4*math.sin(t*2),pitch=11+1.5*math.sin(t*5)); n.eyes_mix('line','happy',seg(t,1.5,1.75),shift=(2*math.sin(t*4),1),blink=max(0,1-abs(t-.6)/.07)); n.body.rotation_euler=(R(3),0,0)
+    n.head(yaw=6+4*math.sin(t*2),pitch=11+1.5*math.sin(t*5)); n.eyes_mix('line','happy',0,shift=(2*math.sin(t*4),1),blink=max(0,1-abs(t-.6)/.07)); n.body.rotation_euler=(R(3),0,0)
     for i,o in enumerate(S['st']):
         u=(t*.55+i/3)%1; z=.92+.26*u; settube(o,[(-.56+(i-1)*.022+.022*math.sin(t*3+i*2+j*1.3),-.62,z+j*.045) for j in range(4)],[.35,.9,.8,.15])
 # ---- 2b. pantalla de la laptop (el contenido se pone después sobre S['scr'])
+def p_tuesdayb(S,t,D=1.2):
+    p_tuesday(S,t+3); k=ease(t/D); aim(S['cam'],(.12,-2.55+.15*k,1.62),(-.06,-.1,1.42),(-.1,-.2,1.5)); n=S['n']; u=back(t/.35); z=.42*u
+    n.reach(1,(.36,-.22,.93+.22*u),bend=(.14,.04,-.10),rot=(0,R(50),0)); n.reach(-1,(-.36,-.22,.93+.22*u),bend=(.14,.04,-.10),rot=(0,R(-50),0)); n.head(yaw=0,pitch=2,roll=-9*u); n.eyes_mix('line','happy',seg(t,.05,.25),shift=(0,4)); n.body.location=(0,0,.02*u)
 def screen():
     S=tuesday(); S['n'].root.location=(0,3,-3); S['L'].rotation_euler=(0,0,R(0)); return S
 def p_screen(S,t,D=2.6):
@@ -74,10 +77,10 @@ def wednesday():
     b=S['b']=Doll((.66,.15,0),R(-16),False,skin='#F0C3A0',top='#2F4C86',hair='#6B6460',tag='boss',mouth='open'); b.stand('#3B3F4A','#5A3A24'); box((0,-.182,1.02),(.05,.02,.26),mat('tie','#E03A2F',.6),b.body,r=.008); box((0,-.170,1.18),(.16,.03,.06),mat('col','#F4F1EA'),b.body,r=.01)
     K=empty((0,-.03,-.06),b.hand[1]); cyl((0,0,0),.028,.028,.008,mat('chr'),K,rot=(R(90),0,0)); box((0,0,-.055),(.035,.012,.065),mat('key','#17181B',.4),K,r=.008)
     world('#BFE0FF',.75); area((-3.5,-3.2,5.2),(0,.5,.8),420,1.0,'#FFF0D2'); area((3.2,-2.5,2.5),(0,.5,1),70,2,'#BFD8FF'); area((.2,1.8,3.6),(-.2,0,1.4),90,.8,'#FFE0B0'); S['cam']=camera(40,2.2); return S
-def p_wednesday(S,t,D=4.6):
-    k=ease(t/D); aim(S['cam'],(-.05-.10*seg(t,2.4,3.3),-4.95+.35*k,2.0),(.05-.32*seg(t,2.4,3.3),0,1.27),(-.3,-.7,1.5)); n,b=S['n'],S['b']; br=math.sin(t*2.4)
+def p_wednesday(S,t,D=5.0):
+    k=ease(t/D); aim(S['cam'],(-.05-.10*seg(t,3.2,4.0),-4.95+.35*k,2.0),(.05-.32*seg(t,3.2,4.0),0,1.27),(-.3,-.7,1.5)); n,b=S['n'],S['b']; br=math.sin(t*2.4)
     b.reach(1,(.30,-.30,1.36+.03*math.sin(t*7)),bend=(.18,.04,-.10),rot=(0,R(12*math.sin(t*14)),0)); b.reach(-1,(-.52,.12,1.28+.05*math.sin(t*3)),bend=(.10,.02,-.02)); b.head(yaw=-8+7*math.sin(t*2.2),pitch=-6+4*math.sin(t*8),roll=3*br); b.mouth.scale=(.05,.02,.025+.03*abs(math.sin(t*9))); b.stand()
-    nod=seg(t,1.6,1.9); n.reach(1,(.17,-.24,.92),bend=(.12,.05,-.10),rot=(R(20),0,0)); n.reach(-1,(-.17,-.24,.92),bend=(.12,.05,-.10),rot=(R(20),0,0)); n.head(yaw=lerp(24,-2,seg(t,2.6,2.9)),pitch=3+8*max(0,math.sin((t-1.6)*7))*nod*(1-seg(t,2.6,2.8)),roll=2*br); n.eyes_mix('flat','happy',seg(t,2.8,3.05),shift=(lerp(5,0,seg(t,2.6,2.9)),2),blink=max(0,1-abs(t-1.1)/.07)); n.stand()
+    nod=seg(t,2.55,2.75); n.reach(1,(.17,-.24,.92),bend=(.12,.05,-.10),rot=(R(20),0,0)); n.reach(-1,(-.17,-.24,.92),bend=(.12,.05,-.10),rot=(R(20),0,0)); n.head(yaw=lerp(24,-2,seg(t,3.55,3.85)),pitch=3+8*max(0,math.sin((t-2.6)*8.5))*nod*(1-seg(t,3.4,3.6)),roll=2*br); n.eyes_mix('flat','happy',seg(t,3.9,4.15),shift=(lerp(5,0,seg(t,3.55,3.85)),2),blink=max(0,1-abs(t-1.1)/.07)); n.stand()
 # ---- 4. jueves: dormido y celular en la mesa de luz
 def thursday():
     S=reset(); bedroom(S); B=bed(-.18,.35); box((0,.70,.62),(.80,.42,.20),mat('pil','#F4F1EA',.85),B,r=.09,rot=(R(14),0,0)); n=S['n']=Doll(font=FONT,tag='nox'); n.root.location=(-.18,-.62,.47); n.root.rotation_euler=(R(-79),0,0)
@@ -85,13 +88,13 @@ def thursday():
     S['blk']=ball((-.18,-.12,.60),(.52,.95,.15),mat('cov#2B6F8C'))
     box((.86,.95,.30),(.52,.46,.58),mat('ns','#A86C3E',.5,coat=.2),r=.03); box((.86,.715,.40),(.42,.02,.18),mat('ns2','#BE7F4C',.5),r=.02); ball((.86,.70,.40),.018,mat('brass','#B98A46',.3,metal=.8)); lamp(.98,1.08,.59,3,'#C9A27A')
     S['ph']=phone(None,(.80,.86,.62),(R(-72),0,R(16)),.02); S['pl']=area((.80,.78,.74),(.6,.5,1.2),.02,.15,'#FF8A1F'); night(S); area((-1.0,-1.6,2.4),(-.2,1.2,.8),45,.9,'#9DB8FF'); S['cam']=camera(44); return S
-def p_thursday(S,t,D=2.4):
+def p_thursday(S,t,D=1.4):
     k=ease(t/D); aim(S['cam'],(.34,-1.95+.22*k,2.25),(.10,.80,.92),(-.1,.9,.9)); n=S['n']; br=math.sin(t*1.9); n.eyes_mix('closed'); n.head(yaw=10,pitch=30+1.2*br,roll=4); S['blk'].scale=(.52,.95,.15+.010*br)
     n.reach(1,(.13,-.20,.86),bend=(.10,-.02,-.10)); n.reach(-1,(-.13,-.20,.86),bend=(.10,-.02,-.10))
-def p_nightstand(S,t,D=2.6):
+def p_nightstand(S,t,D=3.45):
     p_thursday(S,t); k=ease(t/D); aim(S['cam'],(.62+.05*k,-.55+.12*k,1.42),(.80,.86,.70),(.80,.86,.64)); q=0
-    for b in(.25,1.0,1.75): q=max(q,math.exp(-5*(t-b)) if t>b else 0)
-    bpy.data.materials['scr'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.15+1.1*max(q,.55 if t>.25 else 0); S['pl'].data.energy=.02+3.2*q+(.8 if t>.25 else 0); S['ph'].location=(.80+.006*math.sin(t*90)*q,.86,.62+.006*q)
+    for b in(.97,1.77,2.60): q=max(q,math.exp(-5*(t-b)) if t>b else 0)
+    bpy.data.materials['scr'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.05+1.1*max(q,.55 if t>.97 else 0); S['pl'].data.energy=.02+3.2*q+(.8 if t>.97 else 0); S['ph'].location=(.80+.006*math.sin(t*90)*q,.86,.62+.006*q)
 # ---- 5. viernes: mamá
 def friday():
     S=reset(); box((0,2.0,2.3),(6,.1,4.8),mat('mw','#9DBFC4',.9),r=0); box((0,1.94,.45),(6,.05,.95),mat('mw2','#F3E6D3',.8),r=0); box((0,0,-.05),(8,8,.1),mat('mf','#9A6B48',.6),r=0)
@@ -106,11 +109,11 @@ def friday():
     cyl((0,-.055,0),.045,.052,.10,mat('mug2','#F4F1EA',.4,coat=.4),n.hand[1]); cyl((.70,-.62,.79),.16,.10,.03,mat('pl','#F4F1EA',.3,coat=.4)); 
     for i in range(5): ball((.70+.07*math.cos(i*1.26),-.62+.07*math.sin(i*1.26),.825),(.042,.042,.018),mat('ck','#B9783F',.8))
     world('#E6EEF5',.4); area((-2.2,-1.9,2.9),(0,0,1.1),95,1.3,'#FFF0DA'); area((2.4,-1.7,2.1),(0,0,1.1),40,1.5,'#FFC9A0'); area((-1.5,1.2,2.8),(0,0,1.4),70,.7,'#FFC48A'); area((1.5,1.2,2.8),(0,0,1.4),60,.7,'#FFC48A'); S['cam']=camera(43); return S
-def p_friday(S,t,D=4.3):
+def p_friday(S,t,D=3.7):
     k=ease(t/D); aim(S['cam'],(-.06*k,-3.35+.28*k,1.60),(-.02-.04*k,-.1,1.36),(-.2,-.2,1.5)); m,n=S['m'],S['n']; br=math.sin(t*2.5)
     m.reach(-1,(-.10,-.42,1.02+.008*br),bend=(.12,.06,-.13),rot=(R(-6),0,R(6))); m.reach(1,(.27+.012*math.sin(t*12),-.10,1.50),bend=(.22,-.02,-.10),rot=(R(10),R(-30),0)); m.head(yaw=-7+3*math.sin(t*1.7),pitch=12-4*seg(t,2,2.3),roll=-7+2*br); m.mouth.scale=(.035,.02,.035+.012*abs(math.sin(t*6)))
-    sip=seg(t,.3,.8)-seg(t,1.7,2.1); n.reach(1,(lerp(.14,.05,sip),lerp(-.42,-.385,sip),lerp(.86,1.36,sip)),bend=(.16,.05,-.14),rot=(R(lerp(0,-14,sip)),0,0)); sh=seg(t,2.5,2.8); n.reach(-1,(lerp(-.16,-.04,sh),lerp(-.40,-.335,sh),lerp(.80,1.40,sh)),bend=(.18,.05,-.12),rot=(R(lerp(70,-8,sh)),0,0))
-    n.head(yaw=lerp(16,-10,seg(t,2.3,2.6)),pitch=4,roll=lerp(0,6,sh)); n.eyes_mix('line','happy',seg(t,2.6,2.85),shift=(lerp(6,0,seg(t,2.3,2.6)),4),blink=max(0,1-abs(t-1.3)/.07))
+    sip=seg(t,.15,.55)-seg(t,1.35,1.7); n.reach(1,(lerp(.14,.05,sip),lerp(-.42,-.385,sip),lerp(.86,1.36,sip)),bend=(.16,.05,-.14),rot=(R(lerp(0,-14,sip)),0,0)); sh=seg(t,2.45,2.75); n.reach(-1,(lerp(-.16,-.04,sh),lerp(-.40,-.335,sh),lerp(.80,1.40,sh)),bend=(.18,.05,-.12),rot=(R(lerp(70,-8,sh)),0,0))
+    n.head(yaw=lerp(16,-10,seg(t,2.15,2.45)),pitch=4,roll=lerp(0,6,sh)); n.eyes_mix('line','happy',seg(t,2.6,2.85),shift=(lerp(6,0,seg(t,2.15,2.45)),4),blink=max(0,1-abs(t-1.3)/.07))
 # ---- 6. sábado: el primo
 def saturday():
     S=reset(); box((0,2.1,2.3),(6,.1,4.8),mat('sw','#7F56BE',.9),r=0); box((0,0,-.05),(8,8,.1),mat('sf','#3B2E52',.5,coat=.3),r=0)
@@ -123,10 +126,10 @@ def saturday():
     tube([(0,0,.9),(0,0,1.75)],.014,mat('blk'),R_); o=tube([(.30*math.sin(R(i*30)),-.03,2.05+.30*math.cos(R(i*30))) for i in range(-1,14)],.030,mat('ring','#FFF7EA',.4,emit=1.0),R_); phone(R_,(0,-.04,2.05),glow=.9)
     n=S['n']=Doll((-.52,-.40,0),R(16),font=FONT,tag='nox'); n.stand()
     world('#8A6AD0',.42); area((-2.2,-2.0,2.8),(0,0,1.1),85,1.3,'#FFE9D2'); area((2.4,-1.4,2.2),(0,0,1.1),65,1.0,'#FF6FC0'); area((-1.4,1.3,2.8),(-.3,0,1.4),70,.6,'#5FD0FF'); area((1.4,1.4,2.8),(.3,0,1.4),70,.6,'#FFB067'); S['cam']=camera(42); return S
-def p_saturday(S,t,D=4.2):
+def p_saturday(S,t,D=4.35):
     k=ease(t/D); aim(S['cam'],(-.04,-4.35+.40*k,1.66),(-.02,0,1.32),(-.40,-.6,1.5)); c,n=S['c'],S['n']; br=math.sin(t*2.5)
     c.reach(1,(-.10,-.43,1.24+.01*math.sin(t*10)),bend=(.24,.04,-.12)); c.reach(-1,(-.42,-.10+.06*math.sin(t*4),1.52+.06*math.sin(t*6)),bend=(.12,.02,-.08)); c.head(yaw=-10+10*math.sin(t*2.4),pitch=-7+5*math.sin(t*9),roll=4*math.sin(t*3)); c.mouth.scale=(.055,.02,.03+.035*abs(math.sin(t*10))); c.body.location=(0,0,.02*abs(math.sin(t*6))); c.stand()
-    n.reach(1,(-.10,-.24,.98),bend=(.24,.0,-.10),rot=(0,0,R(60))); n.reach(-1,(.10,-.26,1.02),bend=(.24,.0,-.10),rot=(0,0,R(-60))); u=seg(t,1.7,2.0); n.head(yaw=lerp(26,-14,u),pitch=4,roll=2*br); n.eyes_mix('flat','flat',0,shift=(lerp(5,0,u),2),blink=max(0,1-abs(t-1.0)/.08,1-abs(t-2.5)/.08)); n.stand()
+    n.reach(1,(-.10,-.24,.98),bend=(.24,.0,-.10),rot=(0,0,R(60))); n.reach(-1,(.10,-.26,1.02),bend=(.24,.0,-.10),rot=(0,0,R(-60))); u=seg(t,2.65,2.95); n.head(yaw=lerp(26,-14,u),pitch=4,roll=2*br); n.eyes_mix('flat','flat',0,shift=(lerp(5,0,u),2),blink=max(0,1-abs(t-1.0)/.08,1-abs(t-3.45)/.08)); n.stand()
 # ---- 7. domingo: renuncia
 def sunday():
     S=reset(); box((0,2.0,2.3),(6,.1,4.8),mat('dw','#F3E3CC',.9),r=0); box((0,0,-.05),(8,8,.1),mat('df','#C79A6B',.55),r=0); window(-1.0,1.93,1.95,1.0,1.2,'#A9D8F5',1.1,city='#7FB2D6'); box((.85,1.93,2.05),(.62,.05,.78),mat('frm','#FF8A1F',.5),r=.02); box((.85,1.895,2.05),(.52,.01,.68),mat('p7','#1C1D22',.7),r=0); text('NOX',.22,mat('p7t','#FF8A1F',.6,emit=.4),(.85,1.885,2.05),font=FONT)
@@ -140,11 +143,11 @@ def sunday():
     S['ln']=[box((0,-.02-.045*i,.006),(.22,.008,.002),mat('ink','#6A6F78'),P,r=0,rot=(0,0,R(-6))) for i in range(4)]
     pe=S['pen']=empty((0,-.045,-.01),n.hand[1]); tube([(-.03,-.02,-.085),(.0,.0,.0),(.03,.02,.09)],.0085,mat('pen','#FF8A1F',.3,coat=.5),pe); L,H,sc=laptop((-.42,-.38,.628),R(20),108,.9); phone(None,(.45,-.46,.632),(R(-90),0,R(-18)),1.0); cyl((.47,-.24,.69),.045,.052,.12,mat('mug2','#F4F1EA',.4,coat=.4))
     world('#FFF0DC',.45); area((-2.2,-2.0,2.9),(0,0,1),115,1.3,'#FFEBCB'); area((2.4,-1.6,2.1),(0,0,1.1),40,1.5,'#BFD8FF'); area((1.4,1.3,2.8),(0,0,1.3),65,.7,'#FFB36B'); area((-1.4,1.3,2.8),(0,0,1.3),65,.7,'#FFD9A8'); S['cam']=camera(44); return S
-def p_sunday(S,t,D=4.6):
-    k=ease(t/D); aim(S['cam'],(.05,-3.45+.28*k,1.72-.04*k),(0,-.1,1.14),(0,0,1.35)); n=S['n']; br=math.sin(t*2.5); w=1-seg(t,3.0,3.2); u=(t*.42)%1; row=int(t/ .75)%4
+def p_sunday(S,t,D=5.35):
+    k=ease(t/D); aim(S['cam'],(.05,-3.45+.28*k,1.72-.04*k),(0,-.1,1.14),(0,0,1.35)); n=S['n']; br=math.sin(t*2.5); w=1-seg(t,4.35,4.6); u=(t*.42)%1; row=int(t/ .75)%4
     x=.10+.10*math.sin(t*9)*.35*w; n.reach(1,(x+.02,-.64+.02*math.sin(t*17)*w,.905),bend=(.17,.10,-.08),rot=(R(35),0,R(-10))); n.reach(-1,(-.16,-.60,.875),bend=(.16,.10,-.08),rot=(R(75),0,R(10)))
-    for i,o in enumerate(S['ln']): f=max(.001,min(1,(t-.2-i*.65)/.6)); o.scale=(f,1,1)
-    n.head(yaw=3*math.sin(t*1.5),pitch=lerp(2,19,w),roll=lerp(-5,0,w)+br); n.eyes_mix('line','happy',seg(t,2.9,3.2),shift=(0,3),blink=max(0,1-abs(t-1.4)/.07)); n.body.rotation_euler=(R(lerp(0,6,w)),0,0)
+    for i,o in enumerate(S['ln']): f=max(.001,min(1,(t-.5-i*.95)/.9)); o.scale=(f,1,1)
+    n.head(yaw=3*math.sin(t*1.5),pitch=lerp(2,19,w),roll=lerp(-5,0,w)+br); n.eyes_mix('line','happy',seg(t,4.45,4.7),shift=(0,3),blink=max(0,1-abs(t-1.4)/.07)); n.body.rotation_euler=(R(lerp(0,6,w)),0,0)
 # ---- 8. los que gritan y el que cobra
 def quiet():
     S=reset(); box((0,0,-.05),(30,30,.1),mat('st','#C9C3BA',.9),r=0); random.seed(5)
@@ -156,7 +159,7 @@ def quiet():
     for i,(x,y) in enumerate(((-1.05,.9),(1.05,1.0),(-.62,1.9),(.70,2.0),(-1.55,2.2),(1.62,2.3),(.05,2.9))):
         d=Doll((x,y,0),math.atan2(x,y+3.0)*-1*.6,False,skin='#C9CCD1',top=cols[i%6],hair='#5C6068',tag='cr%d'%i,mouth='open'); d.stand('#6A6E77','#8A8E96'); phone(d.hand[1],(0,-.05,.08),(0,0,R(180)),.9,'scr2'); S['cr'].append((d,i*1.7))
     n=S['n']=Doll((0,-.2,0),font=FONT,tag='nox'); n.stand(); world('#D6E6F5',.8); area((-3.0,-3.2,4.6),(0,0,1),300,1.0,'#FFEFD2'); area((3.0,-2.2,2.4),(0,0,1.1),60,1.6,'#BFD8FF'); area((1.0,1.0,3.1),(0,-.2,1.4),95,.6,'#FFB067'); S['cam']=camera(44,1.4); return S
-def p_quiet(S,t,D=4.4):
+def p_quiet(S,t,D=3.5):
     y=-.2-.42*t/D; n=S['n']; n.root.location=(0,y,0); aim(S['cam'],(0,-4.55,1.50),(0,0,1.28),(0,y-.25,1.5)); w=t*6.2; br=math.sin(w*2)
     n.stand(walk=w+.01); n.body.location=(0,0,.018*abs(math.cos(w))); n.body.rotation_euler=(0,R(1.8*math.sin(w)),0); n.reach(1,(.27,-.10+.16*math.sin(w+math.pi),.86),bend=(.07,.05,-.02)); n.reach(-1,(-.27,-.10+.16*math.sin(w),.86),bend=(.07,.05,-.02)); n.head(yaw=3*math.sin(t*1.6),pitch=2,roll=2*math.sin(w)); n.eyes_mix('line','happy',seg(t,.5,.8),shift=(0,4))
     for d,p in S['cr']:
@@ -166,8 +169,8 @@ def cta():
     S=reset(); box((0,2.0,2.0),(9,.1,5),mat('cw','#F3E2C6',.9),r=0); box((0,0,-.05),(9,9,.1),mat('cw'),r=0); box((0,1.6,.30),(9,1.0,.9),mat('cw'),r=.44,segs=12)
     B=S['B']=empty((0,.50,2.24)); text('COMMENT',.12,mat('tb2','#8A8F96',.6),(0,-.058,.205),parent=B,font=FONT,ext=.004); box((0,0,0),(1.50,.10,.62),mat('brd','#FFFFFF',.45,coat=.3),B,r=.09); box((0,.012,0),(1.61,.09,.73),mat('brd2','#FF8A1F',.45,coat=.3),B,r=.11); S['tx']=text('BUDGET',.47,mat('tb','#15161A',.5),(0,-.058,-.075),parent=B,font=FONT,ext=.008)
     n=S['n']=Doll((0,0,0),font=FONT,tag='nox'); n.stand(); world('#FFEBD0',.5); area((-2.4,-2.4,3.2),(0,0,1.3),150,1.3,'#FFEFD8'); area((2.4,-1.8,2.2),(0,0,1.2),50,1.5,'#FFC48A'); area((1.3,1.2,3.0),(0,0,1.5),60,.6,'#FFB067'); area((-1.3,1.2,3.0),(0,0,1.5),60,.6,'#FFFFFF'); S['cam']=camera(42,2.8); return S
-def p_cta(S,t,D=3.2):
-    k=ease(t/D); aim(S['cam'],(0,-4.05+.25*k,1.55),(0,0,1.50),(0,-.2,1.5)); n=S['n']; br=math.sin(t*2.6); a=back(t/.4); S['B'].scale=(max(.01,a),)*3; S['B'].rotation_euler=(R(3),0,R(1.2*br)); S['tx'].data.body='BUDGET'[:max(0,min(6,int((t-.35)/.09)))] or ' '
+def p_cta(S,t,D=2.65):
+    k=ease(t/D); aim(S['cam'],(0,-4.05+.25*k,1.55),(0,0,1.50),(0,-.2,1.5)); n=S['n']; br=math.sin(t*2.6); a=back(t/.4); S['B'].scale=(max(.01,a),)*3; S['B'].rotation_euler=(R(3),0,R(1.2*br)); S['tx'].data.body='BUDGET'[:max(0,min(6,int((t-.22)/.06)))] or ' '
     b=.03*abs(math.sin(t*5)); n.reach(1,(.40,-.14,1.70+b),bend=(.16,.02,-.10),rot=(0,R(8),0)); n.reach(-1,(-.24,-.18,.90),bend=(.16,.05,-.06)); n.head(yaw=-3+3*br,pitch=-3,roll=-5); n.eyes_mix('line','happy',seg(t,.5,.75),shift=(0,4),blink=0); n.body.location=(0,0,b*.6); n.stand()
-FONT=None
-SC={'hook':(hook,p_hook),'tuesday':(tuesday,p_tuesday),'screen':(screen,p_screen),'wednesday':(wednesday,p_wednesday),'thursday':(thursday,p_thursday),'nightstand':(thursday,p_nightstand),'friday':(friday,p_friday),'saturday':(saturday,p_saturday),'sunday':(sunday,p_sunday),'quiet':(quiet,p_quiet),'cta':(cta,p_cta)}
+import os as _o; FONT=_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),"anton.ttf")
+SC={'hook':(hook,p_hook),'tuesday':(tuesday,p_tuesday),'tuesdayb':(tuesday,p_tuesdayb),'screen':(screen,p_screen),'wednesday':(wednesday,p_wednesday),'thursday':(thursday,p_thursday),'nightstand':(thursday,p_nightstand),'friday':(friday,p_friday),'saturday':(saturday,p_saturday),'sunday':(sunday,p_sunday),'quiet':(quiet,p_quiet),'cta':(cta,p_cta)}

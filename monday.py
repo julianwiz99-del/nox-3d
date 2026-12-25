@@ -66,35 +66,25 @@ def build(font):
     cam=bpy.data.cameras.new('c'); S['cam']=bpy.data.objects.new('c',cam); sc.collection.objects.link(S['cam']); sc.camera=S['cam']; cam.lens=46; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.dof.use_dof=True; cam.dof.focus_distance=3.0; cam.dof.aperture_fstop=1.6
     return S
 def pose(S,t):
-    n=S['nox']; TB=1.35  # vibra el celular
-    # cámara: empuje suave
-    cx=S['cam']; k=ease(t/3.2); loc=Vector((-.10+.05*k,-3.10+.32*k,1.62-.02*k)); tgt=Vector((0,-.1,1.40)); cx.location=loc; cx.rotation_euler=(tgt-loc).to_track_quat('-Z','Y').to_euler(); cx.data.dof.focus_distance=(Vector((0,-.25,1.45))-loc).length
-    br=math.sin(t*2.6)
-    # comer: baja al plato, sube a la boca, mastica; tras el cobro repite
+    n=S['nox']; TB=3.12; TE=4.80  # vibra el celular / vuelve a comer
+    cx=S['cam']; k=ease(t/6.2); loc=Vector((-.10+.05*k,-3.10+.42*k,1.62-.02*k)); tgt=Vector((0,-.1,1.40)); aim(cx,loc,tgt,(0,-.25,1.45)); br=math.sin(t*2.6)
     dip=(.10,-.47,.925); mouth=(.125,-.40,1.335)
-    def eat(u):  # 0..1 : plato->boca->plato
+    def eat(u):
         a=seg(u,.12,.46)-seg(u,.72,1.0); p=[lerp(dip[i],mouth[i],a) for i in range(3)]; p[1]-=.07*math.sin(math.pi*a); return p,a
-    if t<TB+.25: p,a=eat((t+.10)/1.45)
-    elif t<2.35:
-        p,a=list(dip),0
-    else: p,a=eat((t-2.35)/1.45)
-    stir=.012*math.sin(t*11)*(1-a)*(1 if t<TB else .15)
+    eating=t<3.0 or t>TE; u=(t/1.5)%1 if t<3.0 else (t-TE)/1.45
+    p,a=eat(u) if eating else (list(dip),0)
+    stir=.012*math.sin(t*11)*(1-a)*(1 if eating else .12)
     n.reach(1,(p[0]+stir,p[1],p[2]),bend=(.13,.10,-.10),rot=(R(lerp(105,-2,a)),R(-8),R(lerp(8,20,a))))
-    ate=(.62<=(t+.10)/1.45<1.2) or t>3.24
-    S['bite'].scale=(0.001,)*3 if ate or (t>TB and t<2.45) else (1,1,1)
+    S['bite'].scale=(1,1,1) if eating and .06<u<.62 else (.001,)*3
     n.reach(-1,(-.20,-.36+.006*br,.795),bend=(.14,.06,-.07),rot=(R(70),0,R(25)))
-    look=seg(t,TB+.10,TB+.34)-seg(t,2.45,2.75)
-    chew=.9*math.sin(t*15)*(1 if (.75<t<TB) else 0)
+    look=seg(t,TB+.10,TB+.36)-seg(t,4.45,4.75); chew=.9*math.sin(t*15)*(1 if eating and u>.62 else 0)
     n.head(yaw=lerp(4*math.sin(t*1.2),-17,look),pitch=lerp(9-7*a,15,look)+chew,roll=lerp(1.5*br*.5,-7,look))
-    hp=seg(t,TB+.34,TB+.56); bl=max(0,1-abs(t-.42)/.07)
+    hp=seg(t,TB+.42,TB+.62)-seg(t,4.80,4.95); bl=max(0,1-abs(t-.9)/.07,1-abs(t-2.3)/.07,1-abs(t-5.3)/.07)
     n.eyes_mix('line','happy',hp,shift=(0,lerp(-1,4,look)),blink=bl)
     n.body.rotation_euler=(R(lerp(1.5,5,look)+.35*br),R(lerp(0,-2.5,look)),R(lerp(0,-4,look)))
-    bounce=.022*math.exp(-6*max(0,t-TB-.40))*math.sin(max(0,t-TB-.40)*22) if t>TB+.40 else 0
-    n.body.location=(0,0,.004*br+bounce)
-    # celular
-    on=1 if t>TB else 0; q=math.exp(-3.2*max(0,t-TB))*on
+    q=t-TB-.45; n.body.location=(0,0,.004*br+(.022*math.exp(-6*q)*math.sin(q*22) if q>0 else 0))
+    on=1 if t>TB else 0; q=math.exp(-3.2*max(0,t-TB))*on; f=seg(t,TB,TB+.12)*(1-seg(t,4.7,4.8))
     S['phone'].location=(-.34+.006*math.sin(t*95)*q,-.68,.772+.010*abs(math.sin(t*60))*q); S['phone'].rotation_euler=(0,0,.28+.05*math.sin(t*88)*q)
-    g=bpy.data.materials['scr'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; f=seg(t,TB,TB+.12); g.default_value=.03+1.25*f; S['pl'].data.energy=.01+2.6*f
-    # compañeros
-    c=S['c1']; c.head(yaw=6*math.sin(t*1.3),pitch=6); c.reach(1,(.13,-.33,1.05)); c.reach(-1,(-.16,-.32,1.0+.03*math.sin(t*3)))
+    bpy.data.materials['scr'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.03+1.25*f; S['pl'].data.energy=.01+2.6*f
+    c=S['c1']; w=seg(t,4.45,4.85)-seg(t,5.65,6.0); c.root.rotation_euler=(0,0,R(lerp(150,20,w))); c.head(yaw=lerp(6*math.sin(t*1.3),-14,w),pitch=6); c.reach(1,(.13,-.33,1.05)); c.reach(-1,(-.16,-.32,1.0+.03*math.sin(t*3)))
     d=S['c2']; d.head(yaw=10+5*math.sin(t*1.7),pitch=-2+2.5*math.sin(t*6)); d.reach(1,(.17,-.27,1.12+.012*math.sin(t*2.2)),rot=(0,0,0)); d.reach(-1,(-.27,-.13+.03*math.sin(t*5),.98+.05*math.sin(t*4)))

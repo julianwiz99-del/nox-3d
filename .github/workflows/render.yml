@@ -27,5 +27,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
-      - run: python render.py ${{ inputs.scene }} --frames "${{ matrix.frames }}" --w ${{ inputs.width }} --s ${{ inputs.samples }} --out out | grep -E "FRAME|rror"
+      - run: nproc && python render.py ${{ inputs.scene }} --frames "${{ matrix.frames }}" --w ${{ inputs.width }} --s ${{ inputs.samples }} --out out | grep -E "FRAME|rror"
       - run: tar cf fr-${{ strategy.job-index }}.tar out && gh release upload $TAG fr-${{ strategy.job-index }}.tar -R ${{ github.repository }} --clobber
