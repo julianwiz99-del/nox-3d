@@ -129,7 +129,7 @@ class Doll:
         d=(h-mid).normalized(); w=h-d*.055
         settube(s.arm[sd],[sh,sh+(mid-sh)*.55+Vector((sd*.02,0,0)),mid,w],[1.12,1.05,.98,.86]); s.hand[sd].location=h; s.hand[sd].rotation_euler=rot
 
-    def stand(s,pant='#3F4658',shoe='#F2F2F2',walk=0,sit=False):
+    def stand(s,pant='#3F4658',shoe='#F2F2F2',walk=0,sit=False,amp=.17):
         P=mat('pant'+s.id,pant,.85,sheen=.2); Q=mat('sh'+s.id,shoe,.5,coat=.2)
         if not s.legs: s.legs={sd:(tube([(0,0,0)]*4,.088,P,s.root),ball((0,0,0),(.075,.125,.055),Q,s.root)) for sd in(-1,1)}
         for sd in(-1,1):
@@ -137,7 +137,7 @@ class Doll:
             if sit:
                 settube(L,[(sd*.10,-.02,.72),(sd*.12,-.28,.74),(sd*.12,-.42,.62),(sd*.12,-.42,.12)]); F.location=(sd*.12,-.47,.055)
             else:
-                a=math.sin(walk+(0 if sd>0 else math.pi)); y=-.17*a if walk else 0; z=max(0,.07*math.cos(walk+(0 if sd>0 else math.pi))) if walk else 0
+                a=math.sin(walk+(0 if sd>0 else math.pi)); y=-amp*a if walk else 0; z=max(0,.07*math.cos(walk+(0 if sd>0 else math.pi))) if walk else 0
                 settube(L,[(sd*.095,0,.82),(sd*.105,y*.35-.02,.5),(sd*.105,y*.75,.3+z*.5),(sd*.105,y,.09+z)]); F.location=(sd*.105,y-.045,.055+z)
 def area(loc,to,e,size,col):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=size; l.color=hexc(col)[:3]; o=bpy.data.objects.new('a',l); bpy.context.scene.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return o
