@@ -1,2 +1,3 @@
 # nox-3d
-3D scenes rendered with Blender
+
+Low-poly style 3D scenes built and rendered with Blender (bpy).

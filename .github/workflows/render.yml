@@ -1,0 +1,31 @@
+name: Render scene
+on:
+  workflow_dispatch:
+    inputs:
+      scene: {description: "Scene name (scenes.py) or monday", required: true, type: string}
+      last: {description: "Last frame", required: true, type: string}
+      jobs: {description: "Parallel jobs", default: "4", type: string}
+      width: {description: "Width", default: "720", type: string}
+      samples: {description: "Samples", default: "28", type: string}
+permissions: {contents: write}
+env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.scene }}-${{ github.run_id }}"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - id: p
+        run: python3 -c "n=int('${{ inputs.jobs }}');l=int('${{ inputs.last }}');import json;print('m='+json.dumps([','.join(map(str,range(k,l+1,n)))+',' for k in range(n)]))" >> $GITHUB_OUTPUT
+      - run: gh release create $TAG -R ${{ github.repository }} --notes "frames" -t "$TAG"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: {fail-fast: false, matrix: {frames: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
+      - run: python render.py ${{ inputs.scene }} --frames "${{ matrix.frames }}" --w ${{ inputs.width }} --s ${{ inputs.samples }} --out out | grep -E "FRAME|rror"
+      - run: tar cf fr-${{ strategy.job-index }}.tar out && gh release upload $TAG fr-${{ strategy.job-index }}.tar -R ${{ github.repository }} --clobber
