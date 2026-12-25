@@ -167,7 +167,7 @@ def p_quiet(S,t,D=3.5):
 # ---- 9. CTA
 def cta():
     S=reset(); box((0,2.0,2.0),(9,.1,5),mat('cw','#F3E2C6',.9),r=0); box((0,0,-.05),(9,9,.1),mat('cw'),r=0); box((0,1.6,.30),(9,1.0,.9),mat('cw'),r=.44,segs=12)
-    B=S['B']=empty((0,.50,2.24)); text('COMMENT',.12,mat('tb2','#8A8F96',.6),(0,-.058,.205),parent=B,font=FONT,ext=.004); box((0,0,0),(1.50,.10,.62),mat('brd','#FFFFFF',.45,coat=.3),B,r=.09); box((0,.012,0),(1.61,.09,.73),mat('brd2','#FF8A1F',.45,coat=.3),B,r=.11); S['tx']=text('BUDGET',.47,mat('tb','#15161A',.5),(0,-.058,-.075),parent=B,font=FONT,ext=.008)
+    B=S['B']=empty((0,.50,2.24)); text('COMMENT',.17,mat('tb2','#E06A00',.7),(0,-.054,.200),parent=B,font=FONT,ext=.0005); box((0,0,0),(1.50,.10,.62),mat('brd','#FFFFFF',.45,coat=.3),B,r=.09); box((0,.012,0),(1.61,.09,.73),mat('brd2','#FF8A1F',.45,coat=.3),B,r=.11); S['tx']=text('BUDGET',.47,mat('tb','#15161A',.5),(0,-.058,-.075),parent=B,font=FONT,ext=.008)
     n=S['n']=Doll((0,0,0),font=FONT,tag='nox'); n.stand(); world('#FFEBD0',.5); area((-2.4,-2.4,3.2),(0,0,1.3),150,1.3,'#FFEFD8'); area((2.4,-1.8,2.2),(0,0,1.2),50,1.5,'#FFC48A'); area((1.3,1.2,3.0),(0,0,1.5),60,.6,'#FFB067'); area((-1.3,1.2,3.0),(0,0,1.5),60,.6,'#FFFFFF'); S['cam']=camera(42,2.8); return S
 def p_cta(S,t,D=2.65):
     k=ease(t/D); aim(S['cam'],(0,-4.05+.25*k,1.55),(0,0,1.50),(0,-.2,1.5)); n=S['n']; br=math.sin(t*2.6); a=back(t/.4); S['B'].scale=(max(.01,a),)*3; S['B'].rotation_euler=(R(3),0,R(1.2*br)); S['tx'].data.body='BUDGET'[:max(0,min(6,int((t-.22)/.06)))] or ' '
