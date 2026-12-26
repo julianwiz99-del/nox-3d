@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); FT=os.path.join(o
 if A.scene=='monday':
     M=importlib.import_module('monday'); S=M.build(FT); POSE=M.pose
 else:
-    import scenes,shots; B,POSE=(shots.SHOTS.get(A.scene) or scenes.SC[A.scene]); S=B()
+    import scenes,shots,gym; B,POSE=(gym.GYM.get(A.scene) or shots.SHOTS.get(A.scene) or scenes.SC[A.scene]); S=B()
 sc=bpy.context.scene; r=sc.render; r.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=A.s; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=3; c.transparent_max_bounces=6; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=3; c.use_adaptive_sampling=True
 r.use_persistent_data=True; r.resolution_x=A.w; r.resolution_y=A.w*16//9; r.image_settings.file_format='JPEG'; r.image_settings.quality=95
 sc.view_settings.view_transform='Khronos PBR Neutral'; sc.view_settings.exposure=float(os.environ.get('EXPO','-.35'))
