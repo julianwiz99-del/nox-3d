@@ -178,7 +178,7 @@ def tray_b():
     box((.30,.98,.66),(.17,.13,.13),mat('tis','#7FC4FF',.6),r=.012); ball((.30,.98,.745),(.05,.03,.05),mat('tsp','#FFFFFF',.9)); cyl((.69,.98,.65),.05,.042,.11,mat('mug','#FF8A1F',.4,coat=.4)); warm(.8); S['pl']=area((.50,.70,.72),(.45,.1,.8),.5,.12,'#FFE2C4'); S['cam']=camera(46,2.6); return S
 def tray(S,t):
     k=ease(t/3.2); aim(S['cam'],(.56-.04*k,.16+.10*k,.86-.02*k),(.50,.84,.690),(.50,.84,.72)); q=0
-    for b in(.88,1.67,2.46): q=max(q,math.exp(-6*(t-b)) if t>b else 0)
+    for b in(1.15,1.92,2.72): q=max(q,math.exp(-6*(t-b)) if t>b else 0)
     S['ph'].location=(.50+.0035*sn(t*92)*q,.84,.715+.003*q); S['pl'].data.energy=.5+1.6*q
 # ---- 6. viernes: los viejos
 def par_b():
