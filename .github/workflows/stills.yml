@@ -1,0 +1,27 @@
+name: Render stills
+on:
+  workflow_dispatch:
+    inputs:
+      module: {description: "Script", default: "hilo30", type: string}
+      scenes: {description: "JSON list", default: '["h1","h2","h4","h5","h6","h7"]', type: string}
+      width: {default: "1440", type: string}
+      samples: {default: "192", type: string}
+permissions: {contents: write}
+env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.module }}-${{ github.run_id }}", M: "${{ inputs.module }}", W: "${{ inputs.width }}", N: "${{ inputs.samples }}"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps: [{run: 'gh release create "$TAG" -R "$GITHUB_REPOSITORY" --notes stills -t "$TAG"'}]
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {s: "${{ fromJson(inputs.scenes) }}"}}
+    env: {SC: "${{ matrix.s }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
+      - run: python "$M.py" "$SC" --w "$W" --s "$N" --out out | grep -E "FRAME|rror"
+      - run: gh release upload "$TAG" "out/$SC.jpg" -R "$GITHUB_REPOSITORY" --clobber
