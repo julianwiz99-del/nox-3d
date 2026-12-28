@@ -123,7 +123,7 @@ def yard():
     for x,y,s in((-4.4,7.6,1),(.35,8.2,.8)): cyl((x,y,.9),.13,.16,1.8,mat('trn','#7A5230',.9)); [ball((x+dx*s,y,2.3+dz*s),(.75*s,.7*s,.65*s),mat('lf2','#4E9A45',.9)) for dx,dz in((-.4,0),(.4,.1),(0,.6))]
     world('#BFE3FF',.78); area((-3.5,-3.2,5.2),(0,.5,.8),430,1.0,'#FFF0D2'); area((3.2,-2.5,2.5),(0,.5,1),70,2,'#FFD9A8'); area((-2.6,1.0,4.2),(1.2,3.2,1.2),260,1.6,'#FFFFFF'); area((.2,2.0,3.6),(-.2,0,1.4),70,.8,'#FFFFFF'); return S
 def boat_b():
-    S=yard(); S['bt']=boat((.62,4.3,0),R(12)); n=S['n']=nx((-.72,.10,0),22); S['mw']=mower(n.root); S['$']=cash_(n.body,(-.23,-.15,.99),(0,R(-14),R(-30)),1.35); b=S['b']=folk((.66,1.0,0),-24,'#FF5FA8','#D9B36A','#F0B48E','ngb','open',shades=True); b.stand('#F4F1EA','#8C5A34')
+    S=yard(); S['bt']=boat((.62,4.3,0),R(12)); n=S['n']=nx((-.72,.10,0),22); S['mw']=mower(n.root); b=S['b']=folk((.66,1.0,0),-24,'#FF5FA8','#D9B36A','#F0B48E','ngb','open',shades=True); b.stand('#F4F1EA','#8C5A34')
     for a,z in((40,1.08),(-30,1.0),(5,.92),(-55,1.12),(60,.95)): ball((.23*sn(R(a)),-.172*cs(R(a)),z),(.030,.012,.030),mat('flw','#FFF3C4',.7),b.body)
     ball((0,.0,.50),(.30,.29,.022),mat('hat','#F0D9A8',.8),b.headp); cyl((0,.0,.55),.18,.15,.13,mat('hat'),b.headp,bev=.03); S['cam']=camera(36,3.6); return S
 def dist(w,a): k=int((w+math.pi/2)//math.pi); return a*(2*k+(-1)**k*sn(w))
