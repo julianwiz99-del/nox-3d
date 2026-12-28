@@ -15,7 +15,17 @@ def h6(S,t=0):
     n.reach(1,(.045,-.335,1.40),bend=(.20,.02,-.12),rot=(R(-8),R(-4),0)); n.head(yaw=2,pitch=4,roll=-7); n.eyes_mix('line','happy',1,shift=(0,4))
 def h7(S,t=0):
     couB(S,1.5); aim(S['cam'],(.07,-3.0,1.74),(.12,0,1.55),(-.2,-.2,1.5)); n=S['n']; n.eyes_mix('flat','flat',0,shift=(3,3))
-H={'h1':(PLAN['dinA'][0],h1),'h2':(PLAN['retA'][0],h2),'h4':(PLAN['boatA'][0],h4),'h5':(PLAN['sick'][0],h5),'h6':(PLAN['parA'][0],h6),'h7':(PLAN['couB'][0],h7)}
+def h3_b():
+    import scenes as Z,os
+    S=reset(); Z.bedroom(S); B=Z.bed(-.42,.35,cover='#1FA39A'); box((0,.70,.62),(.86,.44,.22),mat('pil','#F4F1EA',.85),B,r=.09,rot=(R(14),0,0)); n=S['n']=nx((-.42,-.62,.47)); n.root.rotation_euler=(R(-79),0,0); [setattr(o,'hide_render',True) for sd in n.legs for o in n.legs[sd]]
+    ball((-.42,-.12,.60),(.52,.95,.17),mat('cov#1FA39A')); box((.80,.42,.30),(1.10,.66,.60),mat('ns','#A86C3E',.5,coat=.2),r=.03); box((.80,.085,.40),(.96,.02,.20),mat('ns2','#BE7F4C',.5),r=.02); ball((.80,.07,.40),.022,mat('brass','#B98A46',.3,metal=.8))
+    L,Hh,sc=laptop((.76,.38,.60),R(-9),104,.0); L.scale=(2.25,)*3; m=mat('lscr'); nt=m.node_tree; tx=nt.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lap30.png')); q=nt.nodes['Principled BSDF']; q.inputs['Base Color'].default_value=(0,0,0,1); nt.links.new(tx.outputs['Color'],q.inputs['Emission Color']); q.inputs['Emission Strength'].default_value=1.15; q.inputs['Coat Weight'].default_value=0; q.inputs['Roughness'].default_value=.6
+    sc.hide_render=True; me=bpy.data.meshes.new('sp'); me.from_pydata([(-.187,0,0),(.187,0,0),(.187,0,.244),(-.187,0,.244)],[],[(0,1,2,3)]); uv=me.uv_layers.new(); [setattr(uv.data[k],'uv',c) for k,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; o=bpy.data.objects.new('sp',me); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m); o.parent=Hh; o.location=(0,-.0030,.015)
+    for x,z,sz,r in((.10,1.52,.26,-10),(.28,1.80,.36,8),(.54,2.12,.48,-6)): text('Z',sz,mat('zz','#FFFFFF',.6,emit=.55),(x,.75,z),(R(90),R(r),0),font=FT,ext=.02)
+    Z.night(S); area((-1.0,-1.6,2.4),(-.4,1.2,.8),45,.9,'#9DB8FF'); area((.62,.05,.95),(-.3,.7,1.0),5,.4,'#CFE0FF'); S['cam']=camera(44,3.2); return S
+def h3(S,t=0):
+    n=S['n']; aim(S['cam'],(.25,-2.60,1.94),(.25,.60,1.13),(.3,.6,1.0)); n.eyes_mix('closed'); n.head(yaw=8,pitch=34,roll=5); n.reach(1,(.13,-.20,.86),bend=(.10,-.02,-.10)); n.reach(-1,(-.13,-.20,.86),bend=(.10,-.02,-.10))
+H={'h3':(h3_b,h3),'h1':(PLAN['dinA'][0],h1),'h2':(PLAN['retA'][0],h2),'h4':(PLAN['boatA'][0],h4),'h5':(PLAN['sick'][0],h5),'h6':(PLAN['parA'][0],h6),'h7':(PLAN['couB'][0],h7)}
 if __name__=='__main__':
     import argparse,os,time
     a=argparse.ArgumentParser(); a.add_argument('scene'); a.add_argument('--w',type=int,default=1440); a.add_argument('--s',type=int,default=160); a.add_argument('--out',default='out'); A=a.parse_args()
