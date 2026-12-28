@@ -11,7 +11,7 @@ def h4(S,t=0):
 def h5(S,t=0):
     sick(S,1.05); n=S['n']; aim(S['cam'],(.0,-2.75,1.70),(-.02,-.1,1.50),(-.1,.0,1.35)); n.head(yaw=-3,pitch=4,roll=-7); n.eyes_mix('line','happy',1,shift=(0,4))
 def h6(S,t=0):
-    parB(S,1.35); n=S['n']; aim(S['cam'],(.08,-3.25,1.70),(.16,0,1.42),(-.4,-.4,1.5)); n.root.location=(-.50,-.45,0); n.root.rotation_euler=(0,0,R(4)); S['l'].scale=(1.45,)*3; S['l'].location.z=.02; S['m'].root.location=(-.06,1.05,0); S['d'].root.location=(.36,.40,0); S['b'].root.location=(.92,.34,0)
+    parB(S,1.35); n=S['n']; aim(S['cam'],(.08,-3.25,1.70),(.16,0,1.42),(-.4,-.4,1.5)); n.root.location=(-.50,-.45,0); n.root.rotation_euler=(0,0,R(4)); S['l'].scale=(1.45,)*3; S['l'].location=(0,-.10,.02); S['m'].root.location=(-.06,1.05,0); S['d'].root.location=(.36,.40,0); S['b'].root.location=(.92,.34,0)
     n.reach(1,(.045,-.335,1.40),bend=(.20,.02,-.12),rot=(R(-8),R(-4),0)); n.head(yaw=2,pitch=4,roll=-7); n.eyes_mix('line','happy',1,shift=(0,4))
 def h7(S,t=0):
     couB(S,1.5); aim(S['cam'],(.07,-3.0,1.74),(.12,0,1.55),(-.2,-.2,1.5)); n=S['n']; n.eyes_mix('flat','flat',0,shift=(3,3))
