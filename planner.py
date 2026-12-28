@@ -205,8 +205,13 @@ def cou_b():
 def couA(S,t):
     k=ease(t/4.4); aim(S['cam'],(-.10,-4.55+.45*k,1.70),(-.05,0,1.44),(-.3,-.4,1.5)); c,n=S['c'],S['n']; c.reach(1,(.22,-.42,1.02+.02*sn(t*6)),bend=(.18,.05,-.12)); c.reach(-1,(-.38,-.14,1.44+.09*sn(t*6)),bend=(.13,.02,-.08)); c.head(yaw=-10+9*sn(t*2.4),pitch=-5+4*sn(t*9),roll=4*sn(t*3)); mv(c,t); c.body.location=(0,0,.025*abs(sn(t*6)))
     sip=seg(t,1.0,1.35)-seg(t,2.6,2.95); n.reach(1,(lerp(.20,.05,sip),lerp(-.36,-.385,sip),lerp(1.02,1.35,sip)),bend=(.16,.05,-.14),rot=(R(lerp(0,-16,sip)),0,0)); n.reach(-1,(-.24,-.18,.93),bend=(.13,.05,-.08)); n.head(yaw=26-4*sip,pitch=4,roll=2*sn(t*2)); n.eyes_mix('flat','flat',0,shift=(5,2),blink=max(0,1-abs(t-.8)/.08,1-abs(t-2.2)/.08,1-abs(t-3.7)/.08))
+def couB_b():
+    S=cou_b(); n=S['n']; [setattr(o,'hide_render',True) for o in list(S['g'].children)+list(S['mg'].children)]; n.root.location=(-.46,-.05,0); S['c'].root.location=(.42,.12,0); S['c'].root.rotation_euler=(0,0,R(-34))
+    B=S['bl']=empty((.02,-.09,.05),n.hand[1]); B.rotation_euler=(0,R(8),0); box((.06,0,.02),(.26,.005,.125),mat('bil','#58B368',.7,emit=.12),B,r=.003); text('$5',.10,mat('blg','#14622E',.6),(.06,-.006,.02),parent=B,font=FT,ext=.001); return S
 def couB(S,t):
-    couA(S,3.2+t); k=ease(t/1.0); aim(S['cam'],(-.62,-2.10+.15*k,1.62),(-.42,-.2,1.62),(-.55,-.55,1.55)); n=S['n']; n.head(yaw=lerp(24,-8,seg(t,.05,.28)),pitch=4,roll=-3); n.eyes_mix('flat','flat',0,shift=(lerp(5,0,seg(t,.05,.28)),2),blink=max(0,1-abs(t-.60)/.09))
+    k=ease(t/1.9); aim(S['cam'],(-.04,-3.15+.2*k,1.66),(-.02,0,1.46),(-.2,-.2,1.5)); c,n=S['c'],S['n']; g=seg(t,.55,.95); up=.03*sn(t*9)
+    c.reach(-1,(-.14,-.50,1.12+up),bend=(.16,.05,-.10),rot=(R(-60),0,0)); c.reach(1,(.30,-.20,.96),bend=(.13,.05,-.08)); c.head(yaw=-10+3*sn(t*2),pitch=8,roll=9+3*sn(t*3)); mv(c,t)
+    n.root.rotation_euler=(0,0,R(16)); n.reach(1,(lerp(.22,.36,g),lerp(-.20,-.42,g),lerp(.94,1.22,g)),bend=(.14,.05,-.12)); n.reach(-1,(-.24,-.18,.93),bend=(.13,.05,-.08)); u=seg(t,.95,1.2); n.head(yaw=lerp(22,-16,u),pitch=3,roll=-3); n.eyes_mix('flat','flat',0,shift=(lerp(5,0,u),2),blink=max(0,1-abs(t-.35)/.08,1-abs(t-1.5)/.09))
 # ---- 8. domingo: sin alarma
 def alarm(P,loc,s=1):
     A=empty(loc,P); A.scale=(s,)*3; r=mat('alr','#EE0000',.25,coat=.8); cyl((0,0,0),.15,.15,.10,r,A,rot=(R(90),0,0),bev=.02); cyl((0,-.052,0),.122,.122,.01,mat('ckw','#FFF8EC',.5,emit=.35),A,rot=(R(90),0,0),bev=0)
@@ -249,7 +254,7 @@ def ctaP_b():
 def ctaP(S,t):
     import scenes as Z
     Z.p_cta(S,t); S['tx'].data.body='PLANNER'[:max(0,min(7,int((t-.18)/.055)))] or ' '; n=S['n']; n.reach(-1,(-.30,-.34,1.10+.03*abs(sn(t*5))),bend=(.15,.05,-.10))
-PLAN={'dinA':(din_b,dinA),'dinB':(din_b,dinB),'retA':(ret_b,retA),'retB':(ret_b,retB),'retC':(ret_b,retC),'deskA':(desk_b,deskA),'dscr':(dscr_b,dscr),'deskB':(desk_b,deskB),'boatA':(boat_b,boatA),'mowB':(mowB_b,mowB),'sick':(sick_b,sick),'tray':(tray_b,tray),'parA':(par_b,parA),'parB':(par_b,parB),'couA':(cou_b,couA),'couB':(cou_b,couB),'morA':(mor_b,morA),'binn':(binn_b,binn),'shopW':(shop_b,shopW),'ctaP':(ctaP_b,ctaP)}
+PLAN={'dinA':(din_b,dinA),'dinB':(din_b,dinB),'retA':(ret_b,retA),'retB':(ret_b,retB),'retC':(ret_b,retC),'deskA':(desk_b,deskA),'dscr':(dscr_b,dscr),'deskB':(desk_b,deskB),'boatA':(boat_b,boatA),'mowB':(mowB_b,mowB),'sick':(sick_b,sick),'tray':(tray_b,tray),'parA':(par_b,parA),'parB':(par_b,parB),'couA':(cou_b,couA),'couB':(couB_b,couB),'morA':(mor_b,morA),'binn':(binn_b,binn),'shopW':(shop_b,shopW),'ctaP':(ctaP_b,ctaP)}
 
 def _gl(B):
     def g():
