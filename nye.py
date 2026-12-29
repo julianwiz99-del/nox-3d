@@ -90,9 +90,9 @@ def coin_b():
         if o.type=='CURVE' and o.data.materials and o.data.materials[0] and o.data.materials[0].name=='grn': o.hide_render=True
         if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name=='grn': o.hide_render=True
         if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name in('meg','meg2'): o.hide_render=True
-    text('COUSIN COIN',.225,mat('rdt','#EE0000',.6,emit=.4),(.55,1.975,2.20),font=FT); text('TO THE MOON',.135,mat('blk2','#15161A',.6),(.55,1.975,1.98),font=FT)
+    text('COUSIN COIN',.29,mat('rdt','#D00000',.8),(.55,1.9935,2.24),font=FT,ext=.0005); text('TO THE MOON',.17,mat('blk2','#15161A',.6),(.55,1.9935,2.00),font=FT,ext=.0005)
     f=bpy.data.materials['sf'].node_tree.nodes['Principled BSDF'].inputs; f['Roughness'].default_value=.95; f['Coat Weight'].default_value=0
-    S['cl']=tube([(.02+.0*i,1.98,1.74) for i in range(4)],.018,mat('dwn','#EE0000',.5,emit=.8)); settube(S['cl'],[(.0,1.98,1.80),(.3,1.98,1.86),(.55,1.98,1.70),(1.12,1.98,1.56)])
+    S['cl']=tube([(.02+.0*i,1.98,1.74) for i in range(4)],.018,mat('dwn','#EE0000',.5,emit=.8)); settube(S['cl'],[(-.12,1.985,1.84),(.05,1.985,1.88),(.25,1.985,1.70),(.55,1.985,1.56)])
     S['cam'].data.dof.aperture_fstop=9
     c=S['c']; S['cn']=coin(c.hand[1],(0,-.09,.13),.17); S['co']=[coin(None,(x,y,z),.11) for x,y,z in((-.05,1.0,2.35),(.95,.9,2.55),(-.75,1.3,2.55))]; return S
 def coinA(S,t):
