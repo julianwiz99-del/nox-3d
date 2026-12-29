@@ -52,11 +52,11 @@ def dock_b():
     for x in(-2.4,-.8,.8,2.4): cyl((x,3.0,.45),.05,.05,.9,mat('pst','#F4F1EA',.5)); 
     for z in(.5,.82): tube([(-4,3.0,z),(0,3.0,z),(4,3.0,z)],.020,mat('chr','#DADDE2',.18,metal=1))
     m=S['m']=folk((.28,.15,0),-10,'#D96F8A','#CFCBC6','#EDBE9B','mom','open'); ball((0,.02,.47),(.42,.40,.022),mat('hat','#F0D9A8',.8),m.headp); cyl((0,.02,.53),.22,.18,.15,mat('hat'),m.headp,bev=.03); cyl((0,.02,.485),.223,.223,.04,mat('hrb','#EE0000',.6),m.headp)
-    n=S['n']=nx((-.62,-.05,0),16); L=S['l']=empty((0,-.05,.06),m.hand[-1]); box((0,0,.07),(.42,.008,.24),mat('tkt2','#FFD23F',.6,emit=.12),L,r=.01); text('CRUISE',.105,mat('blk2','#15161A',.6),(0,-.008,.10),parent=L,font=FT,ext=.001); text('FOR 1',.06,mat('rdt','#E00000',.8),(0,-.008,.01),parent=L,font=FT,ext=.001)
+    n=S['n']=nx((-.62,-.05,0),16); L=S['l']=empty((0,-.05,.06),m.hand[-1]); box((0,0,.09),(.62,.008,.34),mat('tkt2','#FFD23F',.6,emit=.12),L,r=.01); text('YOU WON!',.165,mat('rdt','#E00000',.8),(0,-.006,.135),parent=L,font=FT,ext=.0005); text('FREE CRUISE',.085,mat('blk2','#15161A',.6),(0,-.006,.005),parent=L,font=FT,ext=.0005)
     s=mat('suit','#1FA39A',.5,coat=.3); box((.98,.05,.36),(.46,.26,.60),s,r=.05); [box((.98+d,-.085,.36),(.03,.012,.52),mat('suit2','#17857E',.5),r=.004) for d in(-.13,0,.13)]; tube([(.86,.08,.64),(.86,.08,.92),(1.10,.08,.92),(1.10,.08,.64)],.012,mat('chr'))
     world('#BFE3FF',.80); area((-3.5,-3.2,5.2),(0,.5,.8),430,1.0,'#FFF0D2'); area((3.2,-2.5,2.5),(0,.5,1),70,2,'#FFD9A8'); area((0,1.6,3.8),(0,0,1.5),100,1,'#FFFFFF'); area((-4,1,9),(1,9,2),900,3,'#FFF4E0'); S['cf']=confetti(36,c=(.2,.8,1.8)); [setattr(o,'hide_render',True) for o,_,_ in S['cf']]; S['cam']=camera(38,4); return S
 def dockA(S,t):
-    k=ease(t/2.2); aim(S['cam'],(.02,-4.25+.40*k,1.66),(.02,.1,1.50),(.2,0,1.5)); n,m=S['n'],S['m']; m.reach(-1,(-.12,-.44,1.08+.01*sn(t*5)),bend=(.14,.06,-.12)); m.reach(1,(.36,-.14,1.50+.05*sn(t*8)),bend=(.18,.02,-.10)); m.head(yaw=-6+6*sn(t*2.1),pitch=3+4*sn(t*3),roll=6*sn(t*2.6)); mv(m,t); m.body.location=(0,0,.05*abs(sn(t*6)))
+    k=ease(t/2.2); aim(S['cam'],(.02,-4.25+.40*k,1.66),(.02,.1,1.50),(.2,0,1.5)); n,m=S['n'],S['m']; m.reach(-1,(-.12,-.44,.95+.01*sn(t*5)),bend=(.14,.06,-.12)); m.reach(1,(.36,-.14,1.50+.05*sn(t*8)),bend=(.18,.02,-.10)); m.head(yaw=-6+6*sn(t*2.1),pitch=3+4*sn(t*3),roll=6*sn(t*2.6)); mv(m,t); m.body.location=(0,0,.05*abs(sn(t*6)))
     rest(n,t); n.head(yaw=20,pitch=3,roll=-5+2*sn(t*2)); n.eyes_mix('line','happy',seg(t,.3,.5),shift=(5,4))
 def dockB(S,t):
     dockA(S,2.2+t); k=ease(t/2.0); aim(S['cam'],(.02,-3.05+.18*k,1.66),(-.02,.05,1.60),(-.2,0,1.5)); [setattr(o,'hide_render',False) for o,_,_ in S['cf']]; fall(S['cf'],t,.6); n,m=S['n'],S['m']; [m.reach(sd,(sd*.36,-.10,1.62+.06*sn(t*9+sd)),bend=(.18,.02,-.06)) for sd in(-1,1)]; m.head(yaw=8*sn(t*3),pitch=-9,roll=7*sn(t*4)); m.body.location=(0,0,.09*abs(sn(t*7)))
@@ -160,3 +160,19 @@ NYE.update({k:(_gl(b),p) for k,(b,p) in {'nyA':(nyA2_b,nyA),'nyB':(nyA2_b,nyB),'
 def couD(S,t):
     couA7(S,4.38+t); k=ease(t/1.7); aim(S['cam'],(.16,-3.0+.18*k,1.56),(.06,.1,1.36),(.46,.0,1.35)); d=S['d']; d.reach(-1,(-.40,-.30,1.22+.05*sn(t*6)),bend=(.14,.04,-.08)); d.head(yaw=-24,pitch=2,roll=5*sn(t*3)); S['n'].head(yaw=lerp(-10,26,seg(t,.35,.6)),pitch=lerp(11,2,seg(t,.35,.6)),roll=-4)
 NYE['couD']=(_gl(couch_b),couD)
+
+def feet(d,dz):
+    # pies apoyados aunque el muñeco sentado este mas abajo
+    for sd in(-1,1):
+        L,F=d.legs[sd]; settube(L,[(sd*.10,-.02,.72),(sd*.12,-.30,.75),(sd*.125,-.46,.64),(sd*.125,-.47,.13+dz)]); F.location=(sd*.125,-.53,.055+dz)
+def lakeN_b(): S=lake_b(); feet(S['n'],.17); return S
+def couN_b(): S=couch_b(); feet(S['n'],.20); feet(S['d'],.20); return S
+def dockN(S,t):
+    dockB2(S,t); m=S['m']; b=.05*abs(sn(t*7)); m.reach(-1,(-.05,-.46,.97+b),bend=(.20,.05,-.12)); m.reach(1,(.40,-.10,1.62+.06*sn(t*9)),bend=(.18,.02,-.06)); S['l'].location=(-.02,-.06,.03)
+NYE.update({k:(_gl(b),p) for k,(b,p) in {'lakeA':(lakeN_b,lakeA),'couA7':(couN_b,couA7),'couD':(couN_b,couD),'dockB':(dock_b,dockN)}.items()})
+def dockR_b():
+    S=dock_b(); n=S['n']; C=S['rc']=empty((0,-.06,.05),n.hand[-1]); C.rotation_euler=(0,R(-5),0); box((0,0,.12),(.36,.006,.40),mat('pap','#FFFFFF',.8,emit=.12),C,r=0); text('CRUISE',.095,mat('blk2','#15161A',.6),(0,-.005,.245),parent=C,font=FT,ext=.0005); text('PAID',.185,mat('red','#EE0000',.6,emit=.3),(0,-.006,.095),(R(90),R(-8),0),C,FT,.0005); [setattr(o,'hide_render',True) for o in C.children]; return S
+def dockP(S,t):
+    dockN(S,t); n=S['n']; u=back(seg(t,.40,.70)); show=t>.40; [setattr(o,'hide_render',not show) for o in S['rc'].children]; k=ease(t/2); aim(S['cam'],(-.16,-3.75+.18*k,1.62),(-.18,.05,1.52),(-.3,0,1.5))
+    n.reach(-1,(lerp(-.24,-.20,u),lerp(-.18,-.46,u),lerp(.90,1.00,u)),bend=(.17,.05,-.10)); m=S['m']; m.root.location=(.36,.15,0)
+NYE['dockB']=(_gl(dockR_b),dockP)
