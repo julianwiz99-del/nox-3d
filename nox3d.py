@@ -164,7 +164,7 @@ def window(x,y,z,w,h,sky,emit=1.4,frame='#F4F1EA',city=None,stars=0,sun=None):
         n=6
         for i in range(n): q=.18+.42*random.random(); box((x-w/2+w*(i+.5)/n,y-.075,z-h/2+h*q/2),(w/n*.82,.012,h*q),mat('ct'+city,city,.9,emit=.6),r=0)
     for i in range(stars): ball((x+random.uniform(-.47,.47)*w,y-.07,z+random.uniform(-.1,.46)*h),.006,mat('star','#FFFFFF',emit=1.0),seg_=8)
-    box((x,y-.085,z),(.032,.03,h),f,r=.005); box((x,y-.085,z),(w,.03,.032),f,r=.005)
+    box((x,y-.085,z),(.032,.03,h),f,r=0); box((x,y-.079,z),(w,.03,.032),f,r=0)
 def laptop(loc,rot,open_=105,glow=1.0,parent=None):
     L=empty(loc,parent); L.rotation_euler=(0,0,rot); s=mat('lap','#B9BDC4',.3,metal=.75); box((0,0,.010),(.40,.28,.018),s,L,r=.008); box((0,.03,.0195),(.35,.13,.002),mat('keys','#23252B',.6),L,r=0); box((0,-.09,.0195),(.12,.07,.002),mat('pad','#A3A7AE',.3,metal=.5),L,r=0)
     H=empty((0,.135,.018),L); H.rotation_euler=(R(-(open_-90)),0,0); box((0,.006,.135),(.40,.012,.27),s,H,r=.006); sc=box((0,-.0012,.137),(.375,.001,.245),mat('lscr','#FFF3E4',.3,emit=glow),H,r=0); return L,H,sc
