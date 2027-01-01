@@ -18,7 +18,7 @@ def mkt_b(mode='hook'):
             for a in range(5):
                 for b in range(3): ball((x-.36+.18*a+random.uniform(-.02,.02),y-.18+.18*b,z+.14+.055*b),r,mat('fr'+c,c,.35,coat=.5),seg_=14)
     box((0,2.95,.35),(6.4,1.2,.7),mat('std2','#7A5236',.7),r=.02)
-    P=((-.98,1.0,'#F2B632','#3A2A20','#B97A50','a','flat',{}),(.98,1.1,'#3D7BE0','#7A4A22','#E8B48E','c','smile',{'bun':True}),(-.45,1.75,'#D96F8A','#B9B4B0','#EDBE9B','b','smile',{'bun':True}),(.50,1.85,'#7F56BE','#23201F','#F0C3A0','d','flat',{}))
+    P=((-.98,1.0,'#1FA39A','#3A2A20','#B97A50','a','flat',{}),(.98,1.1,'#3D7BE0','#7A4A22','#E8B48E','c','smile',{'bun':True}),(-.45,1.75,'#D96F8A','#B9B4B0','#EDBE9B','b','smile',{'bun':True}),(.50,1.85,'#7F56BE','#23201F','#F0C3A0','d','flat',{}))
     S['f']=[]
     for i,(x,y,t,h,s,g,m,k) in enumerate(P):
         if mode=='mon' and i in(0,1): continue
@@ -73,25 +73,24 @@ def hwB(S,t):
     hwA(S,3.5); [_h(o,False) for o in S['ky'].children]; k=ease(t/2.5); aim(S['cam'],(-.30,-3.0+.22*k,1.60),(-.32,0,1.46),(-.6,-.3,1.4)); n=S['n']; n.root.rotation_euler=(0,0,R(4)); u=back(seg(t,.05,.32)); f=seg(t,1.25,1.5); n.reach(1,(lerp(.24,.42,u),-.32,lerp(.95,1.10,u)),bend=(.16,.05,-.10)); n.reach(-1,(lerp(-.25,-.045,f),lerp(-.30,-.335,f),lerp(1.0,1.40,f)),bend=(.20,.03,-.12)); [_h(o,f>.02) for o in S['ph'].children]; n.head(yaw=lerp(6,0,f),pitch=3,roll=-6+10*f); n.eyes_mix('happy','closed',seg(t,1.85,1.93)-seg(t,2.1,2.18),shift=(0,4)); c=S['c']; c.head(yaw=-25,pitch=0,roll=0); c.mouth.scale=(.05,.02,.03)
 # ---- jueves: hamaca
 def ham_b():
-    S=reset(); mat('p3f#274A3A','#274A3A',1.0); fl('#274A3A'); box((0,9,4),(30,.1,14),mat('nsk','#101B47',.9,emit=.9),r=0); random.seed(9); [ball((random.uniform(-4.2,4.2),8.8,random.uniform(1.8,7)),random.uniform(.012,.03),mat('star','#FFFFFF',emit=1.0),seg_=8) for _ in range(70)]; ball((1.25,8.6,4.7),(.48,.05,.48),mat('moon','#FFF1C4',.9,emit=1.1)); ball((1.05,8.5,4.8),(.42,.05,.42),mat('nsk'))
-    for x,y in((-1.30,.35),(1.30,.35)): cyl((x,y,1.8),.15,.12,3.6,mat('trk','#6B4630',.9)); [ball((x+dx,y+.1,z),(.55,.5,.42),mat('lf3','#2F7D4F',.9)) for dx,z in((-.25,3.2),(.3,3.4),(0,3.7))]
-    for i,x in enumerate((-2.2,-1.5,1.6,2.3)): cyl((x,5+.4*i,1.3),.8,.02,2.6,mat('pin','#1C4433',.9),bev=0)
-    def f(b):
-        V=[[b.verts.new((-1.05+2.1*i/20,.35+.42*sn((j/8-.5)*3.0)*(1-abs(i/10-1)**3),.62+.50*(i/10-1)**2+.30*abs(j/4-1)**2)) for j in range(9)] for i in range(21)]
-        for A,B in zip(V,V[1:]): [b.faces.new((A[j],A[j+1],B[j+1],B[j])) for j in range(8)]
-    H=S['hm']=empty((0,0,0)); o=_bm(f,'ham'); link(o,mat('hmk','#EE0000',.9,sheen=.5),H); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.025; [tube([(sd*1.28,.35,1.55),(sd*1.15,.35,1.28),(sd*1.04,.35,1.12)],.014,mat('rop','#E9D6A8',.9),H) for sd in(-1,1)]
-    n=S['n']=Doll((.80,.34,.66),0,font=FT,tag='nox'); n.stand('#4C5670'); n.root.parent=H; n.root.rotation_euler=(R(-14),R(-58),0); 
-    b=mat('blkt','#1556D6',.95,sheen=.6); S['bk']=ball((.20,.16,.84),(.50,.30,.20),b,H)
-    cyl((.44,-.78,.22),.24,.27,.44,mat('trk')); cyl((.44,-.78,.445),.235,.235,.01,mat('rng','#D9A15C',.8),bev=0); S['ph']=ph(None,(.44,-.84,.64),(R(-14),0,R(-8)),1.6,'lockn'); box((.44,-.76,.50),(.12,.10,.10),mat('std','#23252C',.5),r=.02)
-    S['z']=[text('Z',.13+.05*i,mat('zz','#FFFFFF',.6,emit=.9),(0,0,0),font=FT,ext=.004) for i in range(3)]; world('#3A56A0',.75); area((1.8,-2.4,3.2),(0,0,1.0),190,1.0,'#A9C4FF'); area((-2.2,-1.8,1.6),(0,.2,.9),95,1.2,'#FFC27A'); area((-.9,1.9,3.0),(-.2,.3,1.3),190,.8,'#9DC0FF'); S['pl']=area((.44,-1.05,.62),(.2,0,1.0),.6,.12,'#FFFFFF'); S['cam']=camera(42,2.8); return S
+    S=reset(); mat('p3f#2F5A45','#2F5A45',1.0); fl('#2F5A45'); box((0,9,4),(30,.1,14),mat('nsk','#14225C',.9,emit=.9),r=0); random.seed(9); [ball((random.uniform(-4.2,4.2),8.8,random.uniform(2.6,7)),random.uniform(.012,.03),mat('star','#FFFFFF',emit=1.0),seg_=8) for _ in range(60)]; ball((1.35,8.6,4.9),(.48,.05,.48),mat('moon','#FFF1C4',.9,emit=1.1)); ball((1.15,8.5,5.0),(.42,.05,.42),mat('nsk'))
+    for i,x in enumerate((-2.3,-.2,1.2,2.5)): cyl((x,6+.4*i,1.3),.85,.02,2.7,mat('pin','#1F5240',.9),bev=0)
+    T=mat('tnt','#F35600',.8); link(_bm(lambda b:[b.faces.new([b.verts.new(v) for v in q]) for q in(((-2.25,2.6,0),(-1.35,2.6,1.75),(-1.35,4.6,1.75),(-2.6,4.6,0)),((-.45,2.6,0),(-1.35,2.6,1.75),(-1.35,4.6,1.75),(-.2,4.6,0)))],'tent'),T,smooth=False); link(_bm(lambda b:b.faces.new([b.verts.new(v) for v in((-2.2,2.75,0),(-.5,2.75,0),(-1.35,2.75,1.66))]),'tin'),mat('tin','#FFD58A',.9,emit=.75),smooth=False)
+    R_=mat('chrd','#EE0000',.85,sheen=.5); box((.12,.60,.82),(.98,.20,1.15),R_,r=.09,rot=(R(-8),0,0)); box((.12,.22,.30),(.92,.78,.30),R_,r=.09); [box((.12+sd*.50,.14,.52),(.17,.74,.46),R_,r=.08) for sd in(-1,1)]
+    n=S['n']=sitn((.12,.18,-.08),0)
+    cyl((.60,-.80,.24),.25,.28,.48,mat('trk','#7A5236',.9)); cyl((.60,-.80,.485),.245,.245,.01,mat('rng','#D9A15C',.8),bev=0); S['ph']=ph(None,(.57,-.88,.68),(R(-14),0,R(-10)),1.6,'lockn'); box((.57,-.80,.54),(.12,.10,.10),mat('std','#23252C',.5),r=.02)
+    [cyl((-.62,-.72,.07),.055,.055,.62,mat('log','#6B4630',.9),rot=(R(90),0,R(a))) for a in(25,-35,85)]; [ball((-.62+.30*cs(a),-.72+.30*sn(a),.05),(.09,.08,.07),mat('stn','#8A93A3',.9)) for a in [q*.785 for q in range(8)]]
+    S['fr']=[cyl((-.62+dx,-.72+dy,.13+h/2),w,.006,h,mat('fl%d'%i,c,.6,emit=.9),bev=0) for i,(dx,dy,w,h,c) in enumerate(((0,0,.17,.52,'#F35600'),(-.09,-.03,.11,.34,'#F35600'),(.09,-.03,.11,.38,'#F35600'),(0,-.10,.11,.30,'#FFD23F')))]
+    S['z']=[text('Z',.16+.06*i,mat('zz','#FFFFFF',.6,emit=.9),(0,0,0),font=FT,ext=.004) for i in range(3)]; world('#4C66B0',.60); area((1.8,-2.6,3.4),(.1,0,1.1),150,1.2,'#BFD2FF'); area((-.9,1.9,3.2),(.1,.3,1.3),120,.8,'#9DC0FF'); S['fl']=area((-.80,-1.05,.55),(.1,.1,1.0),26,.4,'#FF9A4A'); S['cam']=camera(42,2.8); return S
 def hmA(S,t):
-    k=ease(t/3.5); aim(S['cam'],(.06,-4.05+.35*k,1.45),(.06,.2,1.07),(.3,0,1.0)); n=S['n']; a=R(5*sn(t*1.5)); S['hm'].rotation_euler=(a*.8,0,0); S['hm'].location=(0,-1.5*a*.35,0); n.eyes_mix('closed'); n.head(yaw=6,pitch=4,roll=26+1.5*sn(t*1.9)); [n.reach(sd,(sd*.15,-.27,1.0),bend=(.16,.05,-.08)) for sd in(-1,1)]; S['bk'].scale=(.50,.30,.20+.008*sn(t*1.9))
-    for i,o in enumerate(S['z']): u=(t*.45+i/3)%1; o.location=(.12+.42*u,-.1,1.50+.42*u); q=min(1,u/.15)*(1-seg(u,.8,1)); o.scale=(max(.001,q),)*3
-    q=math.exp(-5*(t-1.35)) if t>1.35 else 0; S['ph'].location=(.44+.008*sn(t*90)*q,-.84,.64); S['pl'].data.energy=.6+2.5*q
+    k=ease(t/3.5); aim(S['cam'],(0,-4.15+.25*k,1.42),(.02,.2,1.12),(.1,0,1.2)); n=S['n']; b_=sn(t*1.9); n.eyes_mix('closed'); n.head(yaw=-4,pitch=12+1.5*b_,roll=15+1.5*b_); n.body.scale=(1,1+.02*b_,1); [n.reach(sd,(sd*.075,-.30,.90+.006*b_),bend=(.20,.05,-.10)) for sd in(-1,1)]
+    for i,o in enumerate(S['z']): u=(t*.45+i/3)%1; o.location=(.42+.38*u,-.1,1.72+.42*u); q=min(1,u/.15)*(1-seg(u,.8,1)); o.scale=(max(.001,q),)*3
+    for i,o in enumerate(S['fr']): o.scale=(1,1,1+.14*sn(t*(9+2*i)+i))
+    q=math.exp(-5*(t-1.35)) if t>1.35 else 0; S['ph'].location=(.57+.008*sn(t*90)*q,-.88,.68); S['fl'].data.energy=26+4*sn(t*11)+2*sn(t*17)
 # ---- viernes: la abuela en verano
 def gma_b():
     S=reset(); fl('#C98B4E'); box((0,2.4,2.3),(8,.1,4.8),mat('gmw','#F2C230',.9),r=0); cyl((0,.1,.008),1.35,1.35,.02,mat('rug','#FFFFFF',.95,sheen=.5),bev=0,n=64); window(-.72,2.33,2.32,1.25,1.25,'#9DB6D2',.95,frame='#FFFFFF'); random.seed(2); S['sn']=[ball((-.72+random.uniform(-.56,.56),2.20,0),random.uniform(.012,.024),mat('snw','#FFFFFF',.9,emit=.9),seg_=8) for _ in range(40)]; box((-.72,2.22,1.72),(1.25,.10,.14),mat('snw2','#FFFFFF',.95),r=.05)
-    rd=mat('rdr','#FFFFFF',.4,coat=.4); [box((.70+.13*i,2.18,.62),(.10,.14,.86),rd,r=.045) for i in range(7)]; [tube([(.80+.24*i,2.0,1.15),(.86+.24*i,2.0,1.32),(.76+.24*i,2.0,1.48),(.84+.24*i,2.0,1.66)],.016,mat('ht','#F35600',.6,emit=.9)) for i in range(3)]
+    rd=mat('rdr','#FFFFFF',.4,coat=.4); [box((.70+.13*i,2.18,.62),(.10,.14,.86),rd,r=.045) for i in range(7)]; None
     m=S['m']=folk((.36,.12,0),-10,'#FF5C8A','#F1EEEA','#EDBE9B','gma','smile',bun=True); m.root.scale=(.94,)*3; [ball((.205*sn(a)*cs(e),-.02-.165*cs(a)*cs(e),1.02+.27*sn(e)),(.034,.02,.034),mat('hw%d'%(i%2),('#FFD23F','#FFFFFF')[i%2],.8),m.body) for i,(a,e) in enumerate(((-.5,.55),(.5,.6),(0,.25),(-.95,.15),(.95,.1),(.35,-.1),(-.4,-.12)))]; [ball(m.surf(sd*21,3,1.03),(.072,.022,.056),mat('shade','#0B0C10',.12,coat=.9),m.headp,rot=(0,0,R(sd*21))) for sd in(-1,1)]; tube([m.surf(a,6,1.05) for a in(-12,0,12)],.008,mat('shade'),m.headp)
     G=empty((0,-.05,.12),m.hand[1]); cyl((0,0,0),.060,.040,.20,mat('jug','#F35600',.2,coat=.8),G); tube([(.02,0,.08),(.05,0,.24)],.008,mat('rd','#EE0000',.5),G); cyl((-.05,0,.10),.05,.05,.014,mat('lem','#FFD23F',.5),G,rot=(R(90),0,0))
     F=S['fn']=empty((-.05,-.06,.10),m.hand[-1]); F.scale=(.85,)*3; [box((.17*sn(a),0,.17*cs(a)),(.065,.008,.30),mat('fan%d'%(i%2),('#1556D6','#FFFFFF')[i%2],.7),F,r=0,rot=(0,a,0)) for i,a in enumerate([R(-60+15*q) for q in range(9)])]
@@ -123,7 +122,7 @@ def icB(S,t):
 # ---- domingo: la credencial
 def bdg_b():
     S=reset(); fl('#5B6B8A'); box((0,2.6,2.3),(8,.1,4.8),mat('bdw','#8C3FB0',.9),r=0); window(-.80,2.53,2.30,1.15,1.15,'#FFB36B',1.05,city='#9C5A6E',frame='#FFFFFF'); box((.95,2.5,1.75),(.95,.25,1.5),mat('bcs','#7A4A2A',.6),r=.02); [box((.62+.10*i,2.36,1.38+.48*j),(.085,.10,.34+.05*((i*3+j)%3)),mat('bo%d'%((i+j)%4),('#EE0000','#1556D6','#F2B632','#1FA39A')[(i+j)%4],.6),r=.005) for i in range(7) for j in range(3)]
-    b=S['b']=folk((.50,.42,0),-12,'#2B3042','#8E8A86','#EDBE9B','bos','open'); box((0,-.172,1.08),(.10,.02,.22),mat('shw','#FFFFFF',.7),b.body,r=.005); tube([(0,-.195,1.17),(0,-.205,1.03),(0,-.20,.90)],.022,mat('tie','#EE0000',.6),b.body)
+    b=S['b']=folk((.50,.42,0),-12,'#2B3042','#8E8A86','#EDBE9B','bos','open'); ball((0,-.055,1.07),(.085,.150,.17),mat('shw','#FFFFFF',.7),b.body); ball((0,-.190,1.19),(.030,.022,.026),mat('tie','#EE0000',.6),b.body); ball((0,-.185,1.06),(.030,.036,.12),mat('tie'),b.body)
     d=mat('dsk','#A9724A',.4,coat=.4); box((.18,-.42,.76),(2.0,.62,.07),d,r=.02); box((.18,-.42,.38),(1.85,.5,.70),mat('dsk2','#7A4A2A',.5,coat=.3),r=.02); S['np']=box((.50,-.68,.85),(.50,.06,.13),mat('npl','#F2B632',.25,metal=.8),r=.01); S['nt']=text('THE BOSS',.115,K_(),(.50,-.715,.85),font=FT,ext=.0004); cyl((.0,-.50,.87),.055,.06,.15,mat('mug','#FFFFFF',.35,coat=.5))
     n=S['n']=nx((-.50,-.02,0),12); G=S['bd']=empty((0,-.05,-.02),n.hand[1]); box((0,0,0),(.25,.012,.34),mat('bgc','#FFFFFF',.4,coat=.5),G,r=.015); box((0,-.008,.125),(.25,.004,.09),mat('bgh','#F35600',.6),G,r=0); text('EMPLOYEE',.066,WT(),(0,-.012,.125),parent=G,font=FT,ext=.0003); ball((0,-.010,.015),(.055,.008,.060),mat('helmet'),G); [box((sd*.022,-.020,.02),(.026,.004,.008),mat('glow'),G,r=0) for sd in(-1,1)]; text('NOX',.090,K_(),(0,-.010,-.105),parent=G,font=FT,ext=.0003); tube([(-.05,0,.17),(-.10,0,.30),(.0,.02,.40),(.10,0,.30),(.05,0,.17)],.010,mat('lny','#1556D6',.7),G)
     S['ph']=ph(n.hand[-1],s=1.15); warm(1.05); area((0,1.0,3.5),(0,2.4,1.6),60,1.6,'#FFF6E8'); S['cam']=camera(42,3.2); return S
